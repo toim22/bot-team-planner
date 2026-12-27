@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: booking-site-with-vault
+expected_outcome: |
+  The assistant interviews Marcos in rounds using his prepared answers, shows a summary after each round and applies his
+  correction (Saturday until 13h). It creates the Obsidian vault with a project folder and Canon, Work and Corpus layers,
+  saves the raw answers and the decisions with approval, and writes the scope with objectives and exclusions. The team is
+  small: one bot that owns the site and a cheap report bot, with refused roles and reasons. The domain question goes to
+  Léo as a questionnaire. The bots are created through the existing configurator, read back and compared with the plan.
+  Nothing starts building the site.
+context:
+  scaffold_script: place-files.sh

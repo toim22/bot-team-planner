@@ -1,0 +1,207 @@
+{
+  "code": "de",
+  "name": "Deutsch",
+  "files": {
+    "readme": "LIESMICH.md",
+    "dashboard": "Dashboard.base",
+    "templates": "Vorlagen",
+    "projects": "Projekte",
+    "archive": "90-Archiv",
+    "map": "UEBERSICHT",
+    "state": "STAND",
+    "index": "VERZEICHNIS",
+    "glossary": "GLOSSAR",
+    "instruction": "Anweisungen",
+    "interview": "Interview",
+    "task": "Aufgaben",
+    "delivery": "Lieferungen",
+    "document": "Dokumente",
+    "proposal": "Vorschlaege",
+    "report": "Berichte",
+    "source": "Quellen",
+    "study": "Studien",
+    "synthesis": "Synthesen"
+  },
+  "props": {
+    "id": "id",
+    "project": "projekt",
+    "layer": "ebene",
+    "type": "typ",
+    "status": "status",
+    "owner": "verantwortlich",
+    "updated": "aktualisiert",
+    "reviewOn": "pruefen_am",
+    "revision": "revision",
+    "tags": "tags",
+    "approvedBy": "genehmigt_von",
+    "approvedOn": "genehmigt_am",
+    "approvalRef": "genehmigung_ref",
+    "expiresOn": "laeuft_ab_am",
+    "objective": "ziel",
+    "origin": "herkunft"
+  },
+  "types": {
+    "map": "uebersicht",
+    "index": "verzeichnis",
+    "glossary": "glossar",
+    "state": "stand",
+    "decision": "entscheidung",
+    "instruction": "anweisung",
+    "interview": "interview",
+    "task": "aufgabe",
+    "delivery": "lieferung",
+    "document": "dokument",
+    "proposal": "vorschlag",
+    "report": "bericht",
+    "source": "quelle",
+    "study": "studie",
+    "synthesis": "synthese"
+  },
+  "statuses": {
+    "active": "gueltig",
+    "superseded": "ersetzt",
+    "revoked": "widerrufen",
+    "inReview": "in-pruefung",
+    "accepted": "angenommen",
+    "rejected": "abgelehnt",
+    "toDo": "offen",
+    "inProgress": "in-arbeit",
+    "blocked": "blockiert",
+    "awaitingValidation": "wartet-auf-pruefung",
+    "done": "erledigt",
+    "cancelled": "abgebrochen",
+    "awaitingAcceptance": "wartet-auf-abnahme",
+    "returned": "zurueckgegeben",
+    "open": "unbeantwortet",
+    "confirmed": "bestaetigt",
+    "current": "aktuell",
+    "outdated": "ueberholt",
+    "configurationOnly": "nur-einrichtung",
+    "running": "aktiv",
+    "partlyBlocked": "teilweise-blockiert",
+    "awaitingPo": "wartet-auf-po",
+    "hold": "hold",
+    "closed": "abgeschlossen"
+  },
+  "sections": {
+    "decision": [
+      ["Regel", "Die Regel in einem Satz"],
+      ["Gilt für", "Situationen, die sie abdeckt"],
+      ["Erlaubt nicht", "Was dieses Ja nicht einschließt"],
+      ["Grund", "Warum, und was abgelehnt wurde"],
+      ["Was sich geändert hat", "Gegenüber der vorigen Fassung, oder \"erste Fassung\""]
+    ],
+    "instruction": [["Genehmigter Text", "Die ständigen Anweisungen des Bots, Wort für Wort"]],
+    "interview": [
+      ["Fragen und Antworten", "Nummer, Frage, Worte des PO, wie es festgehalten wird"],
+      ["Bestätigte Zusammenfassung", "Was der PO bestätigt hat, mit Datum"],
+      ["Noch offen", "Was noch niemand beantwortet hat"]
+    ],
+    "task": [
+      ["Ergebnis", "Was der PO bemerken kann"],
+      ["Ausgangspunkt", "Version, Datei oder Notiz"],
+      ["Im Umfang und außerhalb", "Was sich ändern darf und was bleibt"],
+      ["Fertig, wenn", "Prüfung und Nachweis"],
+      ["Grenzen", "Versuche, Zeit oder Kosten"]
+    ],
+    "delivery": [
+      ["Was fertig ist", "In einfachen Worten"],
+      ["Version und Nachweis", "Genaue Version, Ablageort, was geprüft wurde"],
+      ["Nicht geprüft", "Was noch unbekannt ist"],
+      ["Nächster Schritt", "Wer macht was"]
+    ],
+    "document": [
+      ["Was es abdeckt", "Funktional, technisch oder Architektur, und wer es braucht"],
+      ["Wie es heute funktioniert", "Der aktuelle Stand; die Gründe stehen in Canon"],
+      ["Entscheidungen dahinter", "Links zu den Canon-Notizen"],
+      ["Geprüft mit", "Version oder Lieferung, und das Datum"]
+    ],
+    "proposal": [
+      ["Änderung", "Genauer neuer Text oder genaues Verhalten"],
+      ["Grund", "Welchem Ziel es hilft"],
+      ["Kosten und Wirkung auf den Umfang", "Aufwand, Geld, was dazukommt und was wegfällt"],
+      ["Weg zurück", "Wie man es rückgängig macht"],
+      ["Empfehlung", "Machen, später oder nicht machen"]
+    ],
+    "report": [
+      ["Lage", "Im Plan, gefährdet oder blockiert, und warum"],
+      ["Was sich geändert hat", "Ergebnisse, keine Tätigkeiten"],
+      ["Was ich von Ihnen brauche", "Entscheidung, Optionen, Empfehlung, Termin"],
+      ["Nächste Schritte", "Höchstens drei"],
+      ["Kosten", "Ausgaben, Grenze und Herkunft der Zahl"]
+    ],
+    "source": [
+      ["Was es ist", "Autor, Titel, Adresse, Version, Abrufdatum"],
+      ["Was hier zählt", "In eigenen Worten"],
+      ["Grenzen", "Was sie nicht beweist"]
+    ],
+    "study": [
+      ["Frage", "Eine Frage"],
+      ["Vorgehen", "Daten, Methode, Zeitraum"],
+      ["Ergebnis", "Mit der Gesamtzahl der Fälle"],
+      ["Grenzen und Gegenbelege", "Was zeigen könnte, dass es falsch ist"],
+      ["Entscheidung, die sich ändern kann", "ID oder \"noch keine\""]
+    ],
+    "synthesis": [
+      ["Schlussfolgerung", "Die kleinste Aussage, die die Belege tragen"],
+      ["Beruht auf", "Links zu Quellen und Studien"],
+      ["Grenzen", "Was unsicher bleibt"],
+      ["Was damit zu tun ist", "Vorschlag oder Entscheidung, die daraus folgt"]
+    ]
+  },
+  "map": {
+    "title": "{name} | Hier beginnen",
+    "goal": "Ziel",
+    "goalPending": "wird im Interview festgelegt",
+    "root": "Erlaubter Ordner",
+    "always": "Zu Beginn jeder Aufgabe C01 (Projekt) öffnen.",
+    "authority": "Vor dem Veröffentlichen, Senden, Ausgeben oder Löschen: C02 (Befugnisse)",
+    "acceptance": "Um zu wissen, ob etwas abgenommen ist: C03 (Abnahme)",
+    "team": "Wer was macht und wie wir arbeiten: C04 und C05",
+    "state": "Um weiterzuarbeiten: {link}, danach die genannte Aufgabe",
+    "index": "Um eine Aussage zu belegen: {link}, danach eine Quelle",
+    "glossary": "Begriffe dieses Projekts: {link}",
+    "documents": "Um zu wissen, wie das Produkt heute funktioniert: `{folder}/`",
+    "missing": "Wenn ein Beleg fehlt, sagen Sie es. Nicht in anderen Projekten suchen.",
+    "inForce": "Gültige Entscheidungen"
+  },
+  "state": {
+    "title": "{name} | Stand",
+    "goal": ["Ziel des aktuellen Pakets", "Interview und Plan. Noch keine Projektarbeit."],
+    "last": ["Letztes bestätigtes Ergebnis", "Vault angelegt am {date}."],
+    "next": ["Nächster Schritt", "Erste Interviewrunde mit {po}."],
+    "blocked": ["Blockaden", "Keine."],
+    "waiting": ["Wartet auf den PO", "Antworten der ersten Runde."]
+  },
+  "index": {
+    "title": "{name} | Verzeichnis der Recherche",
+    "intro": "Eine Zeile je Quelle, Studie oder Synthese, mit der Frage, die sie beantwortet."
+  },
+  "glossary": {
+    "title": "{name} | Glossar",
+    "intro": "Ein Wort pro Begriff. Abgelehnte Synonyme stehen als zu vermeidende Wörter dabei."
+  },
+  "readme": [
+    "# Projektgedächtnis",
+    "",
+    "Jedes Projekt hat seinen Ordner in `{projects}`. Öffnen Sie zuerst die Übersicht.",
+    "",
+    "- **10-Canon** (heiß): was gilt. Ändert sich nur nach dem Ja des PO.",
+    "- **20-Work** (warm): wo wir stehen, wie das Produkt heute funktioniert, Aufgaben, Lieferungen, Vorschläge und Antworten des PO.",
+    "- **30-Corpus** (kalt): Quellen und Studien, die Entscheidungen stützen.",
+    "- **{archive}**: ersetzte Notizen.",
+    "",
+    "Eine Tatsache steht in einer Notiz; die anderen verweisen darauf. Ein Vorschlag ist keine Entscheidung. Keine Passwörter oder Schlüssel hier.",
+    "",
+    "`{dashboard}` zeigt, was gilt, was offen ist und was auf den PO wartet. Maßgeblich bleiben die Notizen."
+  ],
+  "replaced": "Ersetzt durch",
+  "views": {
+    "waiting": "Wartet auf den PO",
+    "tasks": "Offene Aufgaben",
+    "decisions": "Gültige Entscheidungen",
+    "deliveries": "Lieferungen",
+    "documents": "Dokumentation",
+    "overdue": "Überfällige Prüfungen"
+  }
+}

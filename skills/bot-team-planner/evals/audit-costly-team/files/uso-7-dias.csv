@@ -1,0 +1,11 @@
+agente,turnos,custo_estimado_usd,entregas_aceitas,observacao
+OF Coordenador,2391,142.10,,"inclui a rotina Vigia"
+OF Coordenador / rotina Vigia,2016,88.40,,"já somado na linha acima"
+OF Arquiteto,64,11.20,0,"3 planos reescritos, nenhum usado ainda"
+OF Desenvolvedor,212,38.70,4,
+OF Desenvolvedor 2,158,29.90,1,"2 conflitos com o Desenvolvedor no mesmo arquivo"
+OF Revisor,121,14.30,,"31 revisões; 19 só com comentários de estilo"
+OF Testador,,indisponível,,"não consegui ver o uso deste provedor"
+OF Documentador,49,9.80,0,"reescreve tudo todo dia"
+OF PMO,7,0.20,5,"a Renata lê todo dia"
+OF Pesquisador,0,0,0,"última tarefa em 24/11"

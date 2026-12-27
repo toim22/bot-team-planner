@@ -1,0 +1,207 @@
+{
+  "code": "en",
+  "name": "English",
+  "files": {
+    "readme": "README.md",
+    "dashboard": "Dashboard.base",
+    "templates": "Templates",
+    "projects": "Projects",
+    "archive": "90-Archive",
+    "map": "MAP",
+    "state": "STATE",
+    "index": "INDEX",
+    "glossary": "GLOSSARY",
+    "instruction": "Instructions",
+    "interview": "Interview",
+    "task": "Tasks",
+    "delivery": "Deliveries",
+    "document": "Documents",
+    "proposal": "Proposals",
+    "report": "Reports",
+    "source": "Sources",
+    "study": "Studies",
+    "synthesis": "Syntheses"
+  },
+  "props": {
+    "id": "id",
+    "project": "project",
+    "layer": "layer",
+    "type": "type",
+    "status": "status",
+    "owner": "owner",
+    "updated": "updated",
+    "reviewOn": "review_on",
+    "revision": "revision",
+    "tags": "tags",
+    "approvedBy": "approved_by",
+    "approvedOn": "approved_on",
+    "approvalRef": "approval_ref",
+    "expiresOn": "expires_on",
+    "objective": "objective",
+    "origin": "origin"
+  },
+  "types": {
+    "map": "map",
+    "index": "index",
+    "glossary": "glossary",
+    "state": "state",
+    "decision": "decision",
+    "instruction": "instruction",
+    "interview": "interview",
+    "task": "task",
+    "delivery": "delivery",
+    "document": "document",
+    "proposal": "proposal",
+    "report": "report",
+    "source": "source",
+    "study": "study",
+    "synthesis": "synthesis"
+  },
+  "statuses": {
+    "active": "in-force",
+    "superseded": "superseded",
+    "revoked": "revoked",
+    "inReview": "in-review",
+    "accepted": "accepted",
+    "rejected": "rejected",
+    "toDo": "to-do",
+    "inProgress": "in-progress",
+    "blocked": "blocked",
+    "awaitingValidation": "awaiting-validation",
+    "done": "done",
+    "cancelled": "cancelled",
+    "awaitingAcceptance": "awaiting-acceptance",
+    "returned": "returned",
+    "open": "open",
+    "confirmed": "confirmed",
+    "current": "current",
+    "outdated": "outdated",
+    "configurationOnly": "configuration-only",
+    "running": "active",
+    "partlyBlocked": "partly-blocked",
+    "awaitingPo": "awaiting-po",
+    "hold": "hold",
+    "closed": "closed"
+  },
+  "sections": {
+    "decision": [
+      ["Rule", "The rule in one sentence"],
+      ["Applies when", "Situations it covers"],
+      ["Does not allow", "What this yes does not include"],
+      ["Why", "Reason, and what was refused"],
+      ["What changed", "Since the previous version, or \"first version\""]
+    ],
+    "instruction": [["Approved text", "The bot's standing instructions, word for word"]],
+    "interview": [
+      ["Questions and answers", "Number, question, the PO's own words, how it will be recorded"],
+      ["Confirmed summary", "What the PO confirmed, with the date"],
+      ["Still open", "What nobody answered yet"]
+    ],
+    "task": [
+      ["Result", "What the PO will be able to notice"],
+      ["Starting point", "Version, file or note"],
+      ["In and out of scope", "What may change, what stays as it is"],
+      ["Done when", "Check and evidence"],
+      ["Limits", "Attempts, time or spending"]
+    ],
+    "delivery": [
+      ["What is ready", "In plain words"],
+      ["Version and evidence", "Exact version, where it is, what was checked"],
+      ["Not checked", "What is still unknown"],
+      ["Next step", "Who does what"]
+    ],
+    "document": [
+      ["What it covers", "Functional, technical or architecture, and who needs it"],
+      ["How it works today", "The present state; the reasons stay in Canon"],
+      ["Decisions behind it", "Links to the Canon notes"],
+      ["Checked against", "Version or delivery, and the date"]
+    ],
+    "proposal": [
+      ["Change", "Exact new text or behaviour"],
+      ["Reason", "Which objective it helps"],
+      ["Cost and effect on the scope", "Effort, money, what it adds or removes"],
+      ["Way back", "How to undo it"],
+      ["Recommendation", "Do it, later, or no"]
+    ],
+    "report": [
+      ["Status", "On track, at risk or blocked, and why"],
+      ["What changed", "Results, not activity"],
+      ["What I need from you", "Decision, options, recommendation, by when"],
+      ["Next steps", "At most three"],
+      ["Cost", "Spent and limit, and where the number comes from"]
+    ],
+    "source": [
+      ["What it is", "Author, title, address, version, date read"],
+      ["What matters here", "In your own words"],
+      ["Limits", "What it does not prove"]
+    ],
+    "study": [
+      ["Question", "One question"],
+      ["How it was done", "Data, method, dates"],
+      ["Result", "With the denominator"],
+      ["Limits and evidence against", "What could make it wrong"],
+      ["Decision it may change", "ID, or \"none yet\""]
+    ],
+    "synthesis": [
+      ["Conclusion", "The smallest claim the evidence supports"],
+      ["Based on", "Links to sources and studies"],
+      ["Limits", "What is still uncertain"],
+      ["What to do with it", "Proposal or decision it feeds"]
+    ]
+  },
+  "map": {
+    "title": "{name} | Start here",
+    "goal": "Goal",
+    "goalPending": "being defined in the interview",
+    "root": "Allowed root",
+    "always": "At the start of every task, open C01 (project).",
+    "authority": "Before publishing, sending, spending or deleting: C02 (authority)",
+    "acceptance": "To know if something is accepted: C03 (acceptance)",
+    "team": "Who does what and how we work: C04 and C05",
+    "state": "To continue work: {link}, then the task it names",
+    "index": "To support a claim: {link}, then one source",
+    "glossary": "Words of this project: {link}",
+    "documents": "To know how the product works today: `{folder}/`",
+    "missing": "If evidence is missing, say so. Do not look in another project.",
+    "inForce": "Decisions in force"
+  },
+  "state": {
+    "title": "{name} | State",
+    "goal": ["Goal of the current batch", "Interview and plan. No project work yet."],
+    "last": ["Last confirmed result", "Vault created on {date}."],
+    "next": ["Next step", "First round of the interview with {po}."],
+    "blocked": ["Blocks", "None."],
+    "waiting": ["Waiting for the PO", "Answers to the first round."]
+  },
+  "index": {
+    "title": "{name} | Research index",
+    "intro": "One line per source, study or synthesis, with the question it answers."
+  },
+  "glossary": {
+    "title": "{name} | Glossary",
+    "intro": "One word per concept. Rejected synonyms are listed as words to avoid."
+  },
+  "readme": [
+    "# Project memory",
+    "",
+    "Each project has its own folder in `{projects}`. Open its map first.",
+    "",
+    "- **10-Canon** (hot): what holds. Changes only after the PO says yes.",
+    "- **20-Work** (warm): where we are, how the product works today, tasks, deliveries, proposals and the PO's answers.",
+    "- **30-Corpus** (cold): sources and studies that support decisions.",
+    "- **{archive}**: replaced notes.",
+    "",
+    "One fact lives in one note; the others link to it. A proposal is not a decision. No passwords or keys here.",
+    "",
+    "`{dashboard}` lists what holds, what is open and what waits for the PO. The notes remain the source."
+  ],
+  "replaced": "Replaced by",
+  "views": {
+    "waiting": "Waiting for the PO",
+    "tasks": "Open tasks",
+    "decisions": "Decisions in force",
+    "deliveries": "Deliveries",
+    "documents": "Documentation",
+    "overdue": "Overdue reviews"
+  }
+}

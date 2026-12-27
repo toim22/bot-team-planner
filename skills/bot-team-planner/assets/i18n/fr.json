@@ -1,0 +1,207 @@
+{
+  "code": "fr",
+  "name": "Français",
+  "files": {
+    "readme": "LISEZMOI.md",
+    "dashboard": "Tableau-de-bord.base",
+    "templates": "Modeles",
+    "projects": "Projets",
+    "archive": "90-Archives",
+    "map": "CARTE",
+    "state": "ETAT",
+    "index": "INDEX",
+    "glossary": "GLOSSAIRE",
+    "instruction": "Instructions",
+    "interview": "Entretien",
+    "task": "Taches",
+    "delivery": "Livraisons",
+    "document": "Documents",
+    "proposal": "Propositions",
+    "report": "Rapports",
+    "source": "Sources",
+    "study": "Etudes",
+    "synthesis": "Syntheses"
+  },
+  "props": {
+    "id": "id",
+    "project": "projet",
+    "layer": "niveau",
+    "type": "type",
+    "status": "statut",
+    "owner": "responsable",
+    "updated": "mis_a_jour",
+    "reviewOn": "revoir_le",
+    "revision": "revision",
+    "tags": "tags",
+    "approvedBy": "approuve_par",
+    "approvedOn": "approuve_le",
+    "approvalRef": "approbation_ref",
+    "expiresOn": "expire_le",
+    "objective": "objectif",
+    "origin": "origine"
+  },
+  "types": {
+    "map": "carte",
+    "index": "index",
+    "glossary": "glossaire",
+    "state": "etat",
+    "decision": "decision",
+    "instruction": "instruction",
+    "interview": "entretien",
+    "task": "tache",
+    "delivery": "livraison",
+    "document": "document",
+    "proposal": "proposition",
+    "report": "rapport",
+    "source": "source",
+    "study": "etude",
+    "synthesis": "synthese"
+  },
+  "statuses": {
+    "active": "en-vigueur",
+    "superseded": "remplacee",
+    "revoked": "revoquee",
+    "inReview": "en-examen",
+    "accepted": "acceptee",
+    "rejected": "refusee",
+    "toDo": "a-faire",
+    "inProgress": "en-cours",
+    "blocked": "bloquee",
+    "awaitingValidation": "attend-validation",
+    "done": "terminee",
+    "cancelled": "annulee",
+    "awaitingAcceptance": "attend-acceptation",
+    "returned": "renvoyee",
+    "open": "ouvert",
+    "confirmed": "confirme",
+    "current": "actuel",
+    "outdated": "depasse",
+    "configurationOnly": "configuration-seule",
+    "running": "actif",
+    "partlyBlocked": "partiellement-bloque",
+    "awaitingPo": "attend-po",
+    "hold": "hold",
+    "closed": "clos"
+  },
+  "sections": {
+    "decision": [
+      ["Règle", "La règle en une phrase"],
+      ["S'applique à", "Situations couvertes"],
+      ["N'autorise pas", "Ce que ce oui n'inclut pas"],
+      ["Raison", "Pourquoi, et ce qui a été refusé"],
+      ["Ce qui a changé", "Par rapport à la version précédente, ou \"première version\""]
+    ],
+    "instruction": [["Texte approuvé", "Les instructions permanentes du bot, mot pour mot"]],
+    "interview": [
+      ["Questions et réponses", "Numéro, question, mots du PO, comment ce sera noté"],
+      ["Résumé confirmé", "Ce que le PO a confirmé, avec la date"],
+      ["Encore ouvert", "Ce qui n'a pas encore de réponse"]
+    ],
+    "task": [
+      ["Résultat", "Ce que le PO pourra remarquer"],
+      ["Point de départ", "Version, fichier ou note"],
+      ["Dans le périmètre et en dehors", "Ce qui peut changer et ce qui reste tel quel"],
+      ["Terminée quand", "Contrôle et preuve"],
+      ["Limites", "Essais, temps ou dépenses"]
+    ],
+    "delivery": [
+      ["Ce qui est prêt", "En mots simples"],
+      ["Version et preuve", "Version exacte, emplacement, ce qui a été vérifié"],
+      ["Non vérifié", "Ce qu'on ne sait pas encore"],
+      ["Prochaine étape", "Qui fait quoi"]
+    ],
+    "document": [
+      ["Ce que cela couvre", "Fonctionnel, technique ou architecture, et qui en a besoin"],
+      ["Comment cela fonctionne aujourd'hui", "L'état actuel ; les raisons restent dans Canon"],
+      ["Décisions derrière", "Liens vers les notes de Canon"],
+      ["Vérifié avec", "Version ou livraison, et la date"]
+    ],
+    "proposal": [
+      ["Changement", "Nouveau texte ou comportement exact"],
+      ["Raison", "Quel objectif cela aide"],
+      ["Coût et effet sur le périmètre", "Effort, argent, ce qui s'ajoute et ce qui disparaît"],
+      ["Retour en arrière", "Comment l'annuler"],
+      ["Recommandation", "Le faire, plus tard ou non"]
+    ],
+    "report": [
+      ["Situation", "Dans les temps, à risque ou bloqué, et pourquoi"],
+      ["Ce qui a changé", "Des résultats, pas des activités"],
+      ["Ce que j'attends de vous", "Décision, options, recommandation, échéance"],
+      ["Prochaines étapes", "Trois au maximum"],
+      ["Coût", "Dépensé, limite et origine du chiffre"]
+    ],
+    "source": [
+      ["Ce que c'est", "Auteur, titre, adresse, version, date de lecture"],
+      ["Ce qui compte ici", "Avec vos mots"],
+      ["Limites", "Ce qu'elle ne prouve pas"]
+    ],
+    "study": [
+      ["Question", "Une question"],
+      ["Méthode", "Données, méthode, dates"],
+      ["Résultat", "Avec le nombre total de cas"],
+      ["Limites et preuves contraires", "Ce qui pourrait montrer que c'est faux"],
+      ["Décision qui peut changer", "ID, ou \"aucune pour l'instant\""]
+    ],
+    "synthesis": [
+      ["Conclusion", "La plus petite affirmation que les preuves soutiennent"],
+      ["Fondée sur", "Liens vers les sources et les études"],
+      ["Limites", "Ce qui reste incertain"],
+      ["Qu'en faire", "Proposition ou décision qu'elle alimente"]
+    ]
+  },
+  "map": {
+    "title": "{name} | Commencer ici",
+    "goal": "Objectif",
+    "goalPending": "en cours de définition dans l'entretien",
+    "root": "Racine autorisée",
+    "always": "Au début de chaque tâche, ouvrir C01 (projet).",
+    "authority": "Avant de publier, envoyer, dépenser ou supprimer : C02 (autorité)",
+    "acceptance": "Pour savoir si quelque chose est accepté : C03 (acceptation)",
+    "team": "Qui fait quoi et comment nous travaillons : C04 et C05",
+    "state": "Pour continuer un travail : {link}, puis la tâche indiquée",
+    "index": "Pour appuyer une affirmation : {link}, puis une source",
+    "glossary": "Mots de ce projet : {link}",
+    "documents": "Pour savoir comment le produit fonctionne aujourd'hui : `{folder}/`",
+    "missing": "S'il manque une preuve, dites-le. Ne cherchez pas dans un autre projet.",
+    "inForce": "Décisions en vigueur"
+  },
+  "state": {
+    "title": "{name} | État",
+    "goal": ["Objectif du lot en cours", "Entretien et plan. Pas encore de travail sur le projet."],
+    "last": ["Dernier résultat confirmé", "Coffre créé le {date}."],
+    "next": ["Prochaine étape", "Premier tour de l'entretien avec {po}."],
+    "blocked": ["Blocages", "Aucun."],
+    "waiting": ["En attente du PO", "Réponses du premier tour."]
+  },
+  "index": {
+    "title": "{name} | Index de la recherche",
+    "intro": "Une ligne par source, étude ou synthèse, avec la question à laquelle elle répond."
+  },
+  "glossary": {
+    "title": "{name} | Glossaire",
+    "intro": "Un mot par notion. Les synonymes refusés figurent comme mots à éviter."
+  },
+  "readme": [
+    "# Mémoire des projets",
+    "",
+    "Chaque projet a son dossier dans `{projects}`. Ouvrez d'abord sa carte.",
+    "",
+    "- **10-Canon** (chaud) : ce qui vaut. Ne change qu'après le oui du PO.",
+    "- **20-Work** (tiède) : où nous en sommes, comment le produit fonctionne aujourd'hui, tâches, livraisons, propositions et réponses du PO.",
+    "- **30-Corpus** (froid) : sources et études qui appuient les décisions.",
+    "- **{archive}** : notes remplacées.",
+    "",
+    "Un fait se trouve dans une seule note ; les autres y renvoient. Une proposition n'est pas une décision. Pas de mots de passe ni de clés ici.",
+    "",
+    "`{dashboard}` montre ce qui vaut, ce qui est ouvert et ce qui attend le PO. La note reste la source."
+  ],
+  "replaced": "Remplacée par",
+  "views": {
+    "waiting": "En attente du PO",
+    "tasks": "Tâches ouvertes",
+    "decisions": "Décisions en vigueur",
+    "deliveries": "Livraisons",
+    "documents": "Documentation",
+    "overdue": "Révisions en retard"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "bot-team-planner",
+  "version": "1.2.0",
+  "description": "Interviews the Product Owner, then designs, documents and configures the smallest team of autonomous OpenBot agents that can deliver a project, with an optional Obsidian vault.",
+  "author": {
+    "name": "toim22",
+    "url": "https://github.com/toim22"
+  },
+  "homepage": "https://github.com/toim22/bot-team-planner",
+  "repository": "https://github.com/toim22/bot-team-planner",
+  "license": "MIT",
+  "keywords": ["openbot", "obsidian", "ai-agents", "autonomous-agents", "planning", "product-owner"]
+}

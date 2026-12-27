@@ -1,0 +1,16 @@
+{
+  "name": "bot-team-planner",
+  "description": "Plan and configure small teams of autonomous OpenBot agents.",
+  "owner": {
+    "name": "toim22",
+    "url": "https://github.com/toim22"
+  },
+  "plugins": [
+    {
+      "name": "bot-team-planner",
+      "source": "./",
+      "description": "Plans and configures the smallest team of autonomous OpenBot agents that can deliver a project.",
+      "version": "1.2.0"
+    }
+  ]
+}

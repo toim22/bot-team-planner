@@ -1,0 +1,15 @@
+{
+  "projeto": "Orçafácil",
+  "exportado_em": "2026-12-26",
+  "agentes": [
+    { "nome": "OF Coordenador", "provedor": "claude", "modelo": "opus", "esforco": "max", "acesso": "total", "criado_em": "2026-11-02", "rotinas": [{ "nome": "Vigia", "cada": "5 minutos", "ativa": true, "instrucao": "Pergunte a cada agente se está parado e por quê. Se estiver, mande continuar." }] },
+    { "nome": "OF Arquiteto", "provedor": "claude", "modelo": "opus", "esforco": "high", "acesso": "total", "criado_em": "2026-11-02", "rotinas": [] },
+    { "nome": "OF Desenvolvedor", "provedor": "claude", "modelo": "opus", "esforco": "high", "acesso": "total", "criado_em": "2026-11-02", "rotinas": [] },
+    { "nome": "OF Desenvolvedor 2", "provedor": "claude", "modelo": "opus", "esforco": "high", "acesso": "total", "criado_em": "2026-11-10", "rotinas": [] },
+    { "nome": "OF Revisor", "provedor": "claude", "modelo": "sonnet", "esforco": "high", "acesso": "total", "criado_em": "2026-11-02", "rotinas": [] },
+    { "nome": "OF Testador", "provedor": "codex", "modelo": "gpt", "esforco": "medium", "acesso": "total", "criado_em": "2026-11-05", "rotinas": [] },
+    { "nome": "OF Documentador", "provedor": "claude", "modelo": "sonnet", "esforco": "medium", "acesso": "total", "criado_em": "2026-11-12", "rotinas": [{ "nome": "Atualizar documentos", "cada": "1 dia", "ativa": true, "instrucao": "Reescreva a documentação do projeto inteiro." }] },
+    { "nome": "OF PMO", "provedor": "opencode", "modelo": "flash", "esforco": "low", "acesso": "total", "criado_em": "2026-11-12", "rotinas": [{ "nome": "Relatório", "cada": "dias úteis 08:30", "ativa": true, "instrucao": "Relatório de uma página para a Renata." }] },
+    { "nome": "OF Pesquisador", "provedor": "claude", "modelo": "sonnet", "esforco": "medium", "acesso": "total", "criado_em": "2026-11-20", "rotinas": [] }
+  ]
+}

@@ -1,0 +1,8 @@
+# Built package: attach it to a GitHub release instead
+dist/
+# Raw output of past evaluation runs, kept only on this computer
+test-history/
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini
