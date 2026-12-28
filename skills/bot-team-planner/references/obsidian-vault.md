@@ -88,7 +88,8 @@ Classify by purpose, not by importance:
 | "From now on, nobody publishes without review", said by the PO | Canon decision |
 | Approved instructions and standing prompts of a bot | Canon, `Instructions` |
 | A word the project uses with one meaning | Canon glossary |
-| The PO's answers in the interview, word for word | Work, `Interview` |
+| The PO's opening text and answers in the interview, word for word | Work, `Interview` |
+| What the opening text says, one item at a time | Where [each kind](interview-map.md#the-opening-question) belongs, after the PO confirmed it |
 | "I think we should also…" | Work, `Proposals` |
 | "It stopped while importing the photos" | Work, state note |
 | "Finished", with version and evidence | Work, `Deliveries` |
@@ -191,7 +192,7 @@ create both.
 
 | Method | It says | Here |
 |---|---|---|
-| `grill-with-docs`, `grilling` | A round of questions | Work, `Interview`, one `Q` note per round |
+| `grill-with-docs`, `grilling` | A round of questions | Work, `Interview`, one `Q` note per round, after the one with the opening text |
 | `domain-modeling` | `GLOSSARY.md` | Canon, `XX-GLOSSARY.md`, same format |
 | `domain-modeling` | `docs/adr/NNNN-….md` | Canon, one `C` note, with context, decision and consequences in the body. Same test: hard to reverse, surprising, a real trade-off |
 | `domain-modeling` | `GLOSSARY-MAP.md` | Not needed: one glossary per project |

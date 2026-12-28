@@ -18,6 +18,7 @@ is and what nobody has proven yet.
 
 | Step | Result |
 |---|---|
+| Opening question (optional) | You write in your own words everything you already decided or have in mind. It becomes numbered items, and the interview asks only what is missing |
 | Interview | Short rounds of questions on goal, scope, models, budget, risk and access, each one confirmed with you |
 | Smallest design | A script, a skill, a routine, a workflow, one bot or a team, in that order of preference, with the roles it refused and why |
 | Knowledge vault (optional) | An Obsidian vault with approved decisions, current work and reference material kept apart, one folder per project |

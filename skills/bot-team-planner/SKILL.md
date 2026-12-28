@@ -14,7 +14,7 @@ compatibility: >-
   Best with a shell and Node 18+ on the computer that runs OpenBot (scripts have no dependencies).
   Works without them by writing the same files by hand. Obsidian is optional.
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   language: "en"
   po-languages: "en, pt-BR, es, de, it, fr"
 ---
@@ -108,8 +108,12 @@ turn and lists the real model IDs and the quota left. Without one it prints the 
 can do: a text to paste and a switch. Send them along with the first round, so that the configurator is
 ready before you design the team. If the scripts cannot run, continue and check what you can.
 
-Then tell the PO in two or three sentences what will happen: a few rounds of questions, a summary to
-confirm after each, a one-page plan to approve, and then you set everything up.
+Then tell the PO in two or three sentences what will happen: one open question, a few rounds of questions,
+a summary to confirm after each, a one-page plan to approve, and then you set everything up.
+
+End that message with the [opening question](references/interview-map.md#the-opening-question): ask for
+everything they already have in mind or decided, in free text. It is optional. Wait for the answer, because
+it decides what you still have to ask.
 
 ### 1. Interview in rounds
 
@@ -120,23 +124,26 @@ calls `grilling` and `domain-modeling`; use this skill's own
 here](interview/README.md). They set the pace: ask the whole frontier of questions you
 can ask now, each with your recommended answer, then wait.
 
-This skill adds four things on top:
+This skill adds five things on top:
 
-1. **Coverage.** [references/interview-map.md](references/interview-map.md) lists what must be settled
+1. **The opening text steers the rounds.** Save it word for word, split it into numbered items (decision,
+   limit, preference, fact, later, work, term, reference, open) and show them with round 1. Never ask again what it
+   settled. Once the PO confirms the table, each item goes to its place in the vault.
+2. **Coverage.** [references/interview-map.md](references/interview-map.md) lists what must be settled
    before you can design a team, the questions for each kind of project, and the topics that are
    mandatory in every project. **Whether to use an Obsidian vault is always asked, in the first round**,
    because it decides where the answers are kept.
-2. **A summary gate after every round.** Before the next round, show a table of what was asked, what
+3. **A summary gate after every round.** Before the next round, show a table of what was asked, what
    the PO answered and how you will record it. Offer "all correct" or "adjust an answer". If they
    adjust, reopen only what depends on it and show the table again.
-3. **Saving as you go.** The first round gives the project's name, its language and the answer about
+4. **Saving as you go.** The first round gives the project's name, its language and the answer about
    Obsidian: create the folder right then with `vault.mjs init` (as plain files when they do not want
    Obsidian), so that every answer has a home from the start. Write the raw answers to the `20-Work`
    layer as they arrive. When the PO confirms the summary, write its *decisions* to `10-Canon` before
    the next round, with who approved them, when, and a link to the round. Each goes into the standing
    note it belongs to: C01 project, C02 authority, C03 acceptance, C04 team, C05 way of working. A later
    round revises that note. Follow [references/obsidian-vault.md](references/obsidian-vault.md).
-4. **The right tool when grilling is not enough.**
+5. **The right tool when grilling is not enough.**
    - The way ahead is still foggy or needs more than one session →
      [wayfinder](interview/wayfinder.md), with its map kept in the vault.
    - Someone else holds the answer →

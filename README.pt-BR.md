@@ -18,6 +18,7 @@ força dela e o que ninguém provou ainda.
 
 | Etapa | Resultado |
 |---|---|
+| Pergunta inicial (opcional) | Você escreve, do seu jeito, tudo que já decidiu ou tem em mente. O texto vira itens numerados, e a entrevista só pergunta o que falta |
 | Entrevista | Rodadas curtas sobre objetivo, escopo, modelos, orçamento, risco e acesso, cada uma confirmada com você |
 | Menor solução | Um script, uma skill, uma rotina, um workflow, um bot ou uma equipe, nessa ordem de preferência, com os papéis recusados e o motivo |
 | Cofre de conhecimento (opcional) | Um cofre do Obsidian que separa decisões aprovadas, trabalho atual e material de referência, com uma pasta por projeto |

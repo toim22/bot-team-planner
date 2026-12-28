@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.4.0 (2026-12-27)
+
+- New optional opening question, before the interview: tell in free text everything you already decided or have in mind.
+  The text is kept word for word and split into numbered items, such as decision, limit, idea, fact and open point. Once you
+  confirm the table, each one goes to its place in the vault.
+- The interview follows from that text. It skips what is settled, asks first about what does not fit together, and gets
+  shorter the more you already know.
+
 ## 1.3.0 (2026-12-27)
 
 Brings in what OpenBot 0.96.8 and 0.96.9 changed.

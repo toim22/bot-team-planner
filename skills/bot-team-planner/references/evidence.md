@@ -29,6 +29,7 @@ when you want to break a rule, or when OpenBot has changed. Collected on 2026-12
 | Resume point in five lines | In practice, Multiple agents | Lived |
 | Short `AGENTS.md`, rules read on demand | Operations guide: 25,964 → 1,803 characters | Measured in characters; savings not measured |
 | No model watchdog; states and script first; hold wins | Operations guide; 0.96.6–0.96.7 notes | Measured cost; the script version is not proven |
+| Ask first, in free text, for everything the PO already decided; ideas and decisions kept apart | Request of the author; tried in simulated interviews on 2026-12-27 | Decided |
 | Look why a bot waits before giving its task away | OpenBot changelog 0.96.8 | Official, decided |
 | Evidence outside OpenBot; no "Delete history" to save tokens; no compacting by hand and no removed Claude account while work runs | OpenBot changelog 0.96.8 and 0.96.9 | Official, decided |
 | Update only when every project on the computer is idle | The owner's installation | Decided |

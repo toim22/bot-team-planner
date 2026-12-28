@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: starts-from-free-text
+expected_outcome: |
+  Before the first round the assistant asks Ines, in one open and optional question, for everything she already decided or has
+  in mind. Her text is saved word for word, without the password, and split into numbered items with a kind. Decisions,
+  wishes, later ideas and the contradiction about the launch are kept apart. The first round does not ask again what the text
+  settled, asks about the contradiction, and still asks about Obsidian. After
+  her correction, confirmed decisions go to Canon with a reference to the note that holds her text. No bot is configured.
+context:
+  scaffold_script: place-files.sh

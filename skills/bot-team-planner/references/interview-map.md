@@ -4,7 +4,8 @@ What must be settled before you can design a team, in an order that respects dep
 sets the pace (whole frontier, one recommended answer per question, wait). This file only makes sure
 nothing important is forgotten and nothing irrelevant is asked.
 
-**Contents:** [Before the first round](#before-the-first-round) · [Topics](#topics) ·
+**Contents:** [Before the first round](#before-the-first-round) ·
+[The opening question](#the-opening-question) · [Topics](#topics) ·
 [Rounds](#rounds) · [Question bank](#question-bank) · [Summary gate](#summary-gate) ·
 [Saving](#saving) · [Difficult answers](#difficult-answers) · [When to stop](#when-to-stop)
 
@@ -16,15 +17,94 @@ Look these up; never ask the PO for them:
   known vaults, today's date and time zone.
 - Models with their IDs, quota left, bots and sections. Inside OpenBot: `list_models`, `read_usage`, `list_agents`,
   `list_sections`. From outside: `scripts/openbot-setup.mjs look`. `unavailable` means unknown, not zero. When it reaches
-  no bot, it prints what the PO has to paste and switch on for the configurator: send that with round 1. Until you have
+  no bot, it prints what the PO has to paste and switch on for the configurator: send that with round 1, not with the
+  opening question. Until you have
   an answer, plan with levels ("economical", "strong") and fill the IDs in later.
 - Files the PO pointed to: read them and turn them into "I found this, is it still right?" questions.
 - An existing project folder in the vault. If there is one, this is a resume, not a new interview.
 
+## The opening question
+
+Before round 1, ask one thing, alone, and wait for the answer. The PO often has half the project in their head, and what they
+write decides which questions are still worth asking. In their language, something like:
+
+> Before I start asking: tell me, in your own words and any order, everything you already have in mind or decided. What it
+> should do, technology, architecture, design, budget, deadlines, what you do not want, what already exists. You can also
+> paste notes or point me to files. It is optional: if you have nothing yet, say "skip" and we start with the questions.
+
+Ask it as an open question in the chat, not as a form with options. If their request already told a lot, say in two lines what
+you took from it and ask only for the rest. "Skip" is a complete answer: go to round 1. Never insist, and leave the question out
+when you resume a project or change something in it.
+
+**1. Keep the text.** It is the first interview note (`LJ-Q01`), word for word, under "Questions and answers". Until the vault
+exists, keep it in a temporary file outside the project and save it right after `init`. Take passwords and keys out first, write
+"[removed]" there, and tell the PO. Files they pointed to stay where they are; the note links to them.
+
+**2. Split it into items.** One item says one thing. Number them `B1`, `B2`… and say how sure the PO was, because an idea told
+with enthusiasm is not a decision:
+
+| Kind | How to recognise it | Where it goes after the PO confirms |
+|---|---|---|
+| Decision | "It will be", "we chose", "never" | Canon: the standing note it belongs to (C01 to C05), or a note of its own for a technical or architecture choice |
+| Limit | Money, deadline, law, hosting, "it has to run on…" | Canon, C01 or C02 |
+| Preference | "I would like", "maybe", "I was thinking of" | Nowhere yet. It becomes your recommended answer in the round that asks about it |
+| Fact | What exists today: product, data, accounts, files | Look it up when you can. Work, `Documents`, when somebody will need it again |
+| Later | "One day", "in the future", outside the smallest version | Out of scope in C01, and a proposal in Work if it is worth keeping |
+| Work to do | "Somebody has to import the photos" | The plan. It becomes a task when the plan is approved |
+| Term | A word they use with a meaning of its own | Canon glossary |
+| Reference | Link, book, competitor, example | Corpus, `Sources`, when it supports a decision |
+| Open or contradictory | "I don't know", or two things that cannot both hold | State note, and a question in the next round |
+
+Each item goes to one place; elsewhere, link to it. Write only what they said. What you conclude from it is a question, never an
+item, and so is a sentence that can be read in two ways ("they publish": people or bots?). An item that breaks one of this
+skill's limits (a bot that spends or publishes alone, seven bots from the start) stays in `LJ-Q01` and in the state note as they
+said it. It enters Canon only after you talked about it in its round, because bots obey Canon at once.
+
+**3. Show the reading, together with round 1.** One table: item, what you understood, kind, and what it settles, in plain
+words. Codes like `T06` are for you, not for the PO. The first question of the round is whether the table is right. Then come
+only the questions that are still open. The text should make this round shorter: eight questions at most, and details of the
+product wait for the next one.
+
+```markdown
+**What I understood from your text**
+
+| # | You said | I read it as | Settles |
+|---|---|---|---|
+| B1 | "it has to be in Next.js, we already pay Vercel" | Decision: Next.js on Vercel | Technology |
+| B2 | "maybe a loyalty program" | Idea, not decided | I will ask |
+| B3 | "launch in March" and "no rush" | These two do not fit together | I will ask |
+
+1. Is this table right? Tell me which line to correct.
+2. …
+```
+
+Nothing from the text enters Canon before that yes. After it: `set --id LJ-Q01 --status confirmed`, write the decisions with
+`--approval-ref "LJ-Q01"`, and add to `LJ-Q01` the table with one more column, the note where each item ended up. Edit that file
+directly, then run `set --id LJ-Q01 --status confirmed --revision <the one you read>`. So no idea gets lost, and anybody can go
+back from a rule to the PO's own words. If they correct a line, only the questions that depended on it change. A text of many
+pages goes in groups (product, technology, operation), with the decisions first.
+
+**4. Let it steer the interview.**
+
+| The text shows | Do this |
+|---|---|
+| A topic is settled | Do not ask it again. It appears in the summary as "you already said" |
+| A topic is half settled | Ask only for the missing half |
+| Two things contradict each other | Ask that first: later answers depend on it |
+| Technology or architecture is decided | Skip "which one", ask only what the decision leaves open (T23, T24), and use the words they used |
+| Only the business side, no technology | Do not ask technical questions. Recommend the simplest and move on |
+| What kind of project it is | Bring its questions from [project-types.md](project-types.md) into round 2, or round 1 when there is room |
+| Bots, documents or tasks already exist | Read them first: [audit.md](audit.md), or [bring the project in](obsidian-vault.md#bringing-an-existing-project-in) |
+| Almost everything is settled | One round with the gaps, then the final check of the project note |
+| A big vision without a first step | Start with T06, the smallest useful version. Still foggy: `wayfinder` |
+
+However complete the text is, these always get an explicit answer, because people rarely write them down: Obsidian (T02), what
+a mistake costs (T09), the spending limit (T13), what needs a yes each time (T15) and access (T17).
+
 ## Topics
 
 "Always" topics are asked in every project. The others open only when the condition is true. Skip a
-topic when the PO already answered it in their request: show it in the summary as "you already said".
+topic when the PO already answered it in their request or in the opening text: show it in the summary as "you already said".
 
 | ID | Settle this | Why it changes the design | When |
 |---|---|---|---|
@@ -58,7 +138,8 @@ topic when the PO already answered it in their request: show it in the summary a
 
 ## Rounds
 
-The frontier decides what each round holds. This is the path it usually takes:
+The frontier decides what each round holds. After the [opening question](#the-opening-question), this is the path it usually
+takes. A good opening text makes it shorter:
 
 1. **Frame**: T01 to T05, T22, and T26 when you work from outside and there is no configurator. Nothing else makes sense
    before these. Create the project folder as soon as they are answered.
@@ -131,8 +212,9 @@ An adjusted answer is normal work, not a failure. Never argue for the old one.
 
 | Moment | Where | What |
 |---|---|---|
+| The opening text arrives | Work, interview folder, first note | The text word for word, then its items and where each one went |
 | An answer arrives | Work, interview folder, one note per round | Question, answer in the PO's own words, your recommendation, date |
-| The PO confirms the round | Same note | "Confirmed by … on …", with the words they used; then `set --id LJ-Q01 --status confirmed` |
+| The PO confirms the round | Same note | "Confirmed by … on …", with the words they used; then `set --id LJ-Q02 --status confirmed` |
 | A decision is confirmed | Canon | In the standing note it belongs to, C01 to C05: `new --id C02` the first time, `revise` in a later round. Any other decision gets a note of its own. Always with `approved_by`, `approved_on` and a link to the round |
 | A term is settled | Canon glossary | One line, with words to avoid |
 | Something stays open | State note | The question, what it blocks, who can answer |
@@ -150,7 +232,7 @@ If a session ends early, the state note must be enough to continue without askin
 - **Contradiction with an earlier answer.** Show both and ask which one holds. Do not choose.
 - **The PO asks for more than the objective needs.** Say in one sentence what it would add in bots, cost
   or time, and offer the smaller version. If they still want it, it is their call: record and do it.
-- **The PO is in a hurry.** Ask T02, T03, T06, T07, T09, T12, T13 and T15, recommend the rest in one
+- **The PO is in a hurry.** Use what the opening text settled, ask T02, T03, T06, T07, T09, T12, T13 and T15, recommend the rest in one
   block, and get one yes for that block.
 
 ## When to stop
