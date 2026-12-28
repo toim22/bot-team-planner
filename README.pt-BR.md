@@ -2,10 +2,14 @@
 
 *[Read in English](README.md)*
 
-Uma skill para o [Claude Code](https://claude.com/claude-code) que entrevista você sobre um projeto e depois projeta,
-documenta e configura a **menor** equipe de agentes autônomos do [OpenBot](https://openbot.run) capaz de entregá-lo.
+Uma skill para a IA que você já usa. Ela entrevista você sobre o seu projeto e depois projeta, documenta e configura a
+**menor** equipe de agentes autônomos do [OpenBot](https://openbot.run) capaz de entregá-lo.
 
-Você define o que quer. A skill pergunta, registra as decisões, configura os bots e confere o resultado.
+Você define o que quer. A sua IA pergunta, registra as decisões, configura os bots e confere o resultado.
+
+Ela não depende de um modelo nem de uma empresa. Funciona com qualquer assistente de IA que leia uma pasta de skill, como
+Codex, Gemini CLI, Cursor, Claude Code ou o próprio OpenBot. Para configurar tudo por você, o assistente também precisa poder
+rodar comandos no seu computador. Sem isso, ele escreve o plano e os textos para colar.
 
 ## Por quê
 
@@ -32,19 +36,27 @@ português do Brasil, inglês, espanhol, alemão, italiano ou francês. Os arqui
 
 ## Instalação
 
-### Como plugin do Claude Code
+Baixe o `bot-team-planner.skill` na [versão mais recente](https://github.com/toim22/bot-team-planner/releases/latest). É um
+arquivo zip. Extraia a pasta `bot-team-planner` para a pasta de skills da sua IA:
+
+| Sua IA | Pasta (no Windows, `~` é `%USERPROFILE%`) |
+|---|---|
+| Codex, Gemini CLI, Cursor | `~/.agents/skills/` |
+| Claude Code | `~/.claude/skills/` |
+| Outra | A pasta de skills indicada na documentação dela. Se não houver, entregue a pasta e diga: "Leia o SKILL.md e siga" |
+
+Depois abra uma conversa nova, para a sua IA encontrar a skill.
+
+O Claude Code também instala como plugin:
 
 ```
 /plugin marketplace add toim22/bot-team-planner
 /plugin install bot-team-planner@bot-team-planner
 ```
 
-### Como skill pessoal
-
-Copie a pasta `skills/bot-team-planner` para `~/.claude/skills/` (no Windows, `%USERPROFILE%\.claude\skills\`).
-
 ## Requisitos
 
+- Um assistente de IA que leia arquivos. Se ele também rodar comandos, faz a configuração por você.
 - OpenBot, de preferência 0.96.9 ou mais novo.
 - Node 18 ou mais novo, para os scripts fazerem a configuração. Eles não têm dependências. Sem o Node, a skill escreve os
   mesmos arquivos à mão.
@@ -52,7 +64,7 @@ Copie a pasta `skills/bot-team-planner` para `~/.claude/skills/` (no Windows, `%
 
 ## Uso
 
-Diga ao Claude Code algo como:
+Diga à sua IA algo como:
 
 - *"Quero um app para minha loja feito por agentes autônomos no OpenBot. De quais bots eu preciso?"*
 - *"Meus agentes do OpenBot gastam tokens demais. Audite a equipe."*
@@ -73,7 +85,7 @@ ou chame a skill pelo nome.
 - **Testada em simulação, ainda não em uma configuração real completa.** Os scripts rodam com o `openbot-cli` verdadeiro e um
   OpenBot simulado. Trate seu primeiro projeto como piloto.
 - Três casos de avaliação, uma execução cada, com e sem a skill: 97% das verificações passaram com ela e 63% sem ela. É uma
-  amostra pequena.
+  amostra pequena, e tudo rodou em uma só família de modelos. Relatos com outras IAs são bem-vindos.
 - O OpenBot muda com frequência. Se algo não bater com a sua versão, abra uma issue.
 
 ## Testes
@@ -88,7 +100,7 @@ verdadeira dele. Eles nunca chegam aos seus bots reais.
 - [openbot-equipes-agentes](https://github.com/Sousxs/openbot-equipes-agentes), de Sousxs: relato de custos e falhas.
 - A lista completa está em [evidence.md](skills/bot-team-planner/references/evidence.md#sources-and-licences).
 
-Este é um projeto independente, sem vínculo com OpenBot, Obsidian ou Anthropic. O OpenBot tem licença própria: a versão
+Este é um projeto independente, sem vínculo com OpenBot, Obsidian ou qualquer empresa de IA. O OpenBot tem licença própria: a versão
 gratuita cobre uso não comercial.
 
 ## Licença

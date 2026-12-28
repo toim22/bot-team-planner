@@ -10,7 +10,7 @@
       "name": "bot-team-planner",
       "source": "./",
       "description": "Plans and configures the smallest team of autonomous OpenBot agents that can deliver a project.",
-      "version": "1.4.0"
+      "version": "1.4.1"
     }
   ]
 }

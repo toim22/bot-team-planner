@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.1 (2026-12-27)
+
+- The README now says plainly that the skill works with the AI you already use, and how to install it in Codex, Gemini CLI,
+  Cursor, Claude Code and others. The skill itself works as before.
+
 ## 1.4.0 (2026-12-27)
 
 - New optional opening question, before the interview: tell in free text everything you already decided or have in mind.

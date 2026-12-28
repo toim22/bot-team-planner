@@ -14,7 +14,7 @@ compatibility: >-
   Best with a shell and Node 18+ on the computer that runs OpenBot (scripts have no dependencies).
   Works without them by writing the same files by hand. Obsidian is optional.
 metadata:
-  version: "1.4.0"
+  version: "1.4.1"
   language: "en"
   po-languages: "en, pt-BR, es, de, it, fr"
 ---

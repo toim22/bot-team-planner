@@ -2,10 +2,14 @@
 
 *[Leia em português](README.pt-BR.md)*
 
-An agent skill for your own AI Model that interviews you about a project, then designs, documents
-and configures the **smallest** team of autonomous [OpenBot](https://openbot.run) agents that can deliver it.
+A skill for the AI you already use. It interviews you about your project, then designs, documents and sets up the
+**smallest** team of autonomous [OpenBot](https://openbot.run) agents that can deliver it.
 
-You define what you want. The skill asks, writes the decisions down, sets the bots up and checks the result.
+You define what you want. Your AI asks, writes the decisions down, sets the bots up and checks the result.
+
+It is not tied to one model or company. It works with any AI assistant that can read a skill folder, such as Codex, Gemini
+CLI, Cursor, Claude Code or OpenBot itself. To set everything up for you, the assistant also has to run commands on your
+computer. Without that, it writes the plan and the texts to paste.
 
 ## Why
 
@@ -32,19 +36,27 @@ English, Brazilian Portuguese, Spanish, German, Italian or French.
 
 ## Install
 
-### As a Claude Code plugin
+Download `bot-team-planner.skill` from the [latest release](https://github.com/toim22/bot-team-planner/releases/latest). It is
+a zip file. Extract the `bot-team-planner` folder into the skills folder of your AI:
+
+| Your AI | Folder (on Windows, `~` is `%USERPROFILE%`) |
+|---|---|
+| Codex, Gemini CLI, Cursor | `~/.agents/skills/` |
+| Claude Code | `~/.claude/skills/` |
+| Another one | The skills folder in its documentation. If it has none, give it the folder and say: "Read SKILL.md and follow it" |
+
+Then start a new chat, so that your AI finds the skill.
+
+Claude Code can also install it as a plugin:
 
 ```
 /plugin marketplace add toim22/bot-team-planner
 /plugin install bot-team-planner@bot-team-planner
 ```
 
-### As a personal skill
-
-Copy the folder `skills/bot-team-planner` into `~/.claude/skills/` (on Windows, `%USERPROFILE%\.claude\skills\`).
-
 ## Requirements
 
+- An AI assistant that can read files. One that can also run commands does the setup for you.
 - OpenBot, 0.96.9 or later preferred.
 - Node 18 or later, to let the scripts do the setup. They have no dependencies. Without Node, the skill writes the same
   files by hand.
@@ -52,7 +64,7 @@ Copy the folder `skills/bot-team-planner` into `~/.claude/skills/` (on Windows, 
 
 ## Use
 
-Tell Claude Code something like:
+Tell your AI something like:
 
 - *"I want an app for my shop built by autonomous agents in OpenBot. Which bots do I need?"*
 - *"My OpenBot agents burn too many tokens. Audit the team."*
@@ -72,7 +84,7 @@ or run the skill by its name.
 - **Tested in simulation, not yet in a complete real setup.** The scripts run against the real `openbot-cli` with a simulated
   OpenBot. Treat your first project as a pilot.
 - Three evaluation cases, one run each with and without the skill: 97% of the checks passed with it, 63% without it. That is
-  a small sample.
+  a small sample, and all of it ran on one family of models. Reports from other AIs are welcome.
 - OpenBot changes often. If something does not match your version, please open an issue.
 
 ## Layout
@@ -99,7 +111,7 @@ never reach your real bots.
 - [openbot-equipes-agentes](https://github.com/Sousxs/openbot-equipes-agentes) by Sousxs: field report on costs and failures.
 - The full list is in [evidence.md](skills/bot-team-planner/references/evidence.md#sources-and-licences).
 
-This is an independent project, not affiliated with OpenBot, Obsidian or Anthropic. OpenBot has its own license: its free
+This is an independent project, not affiliated with OpenBot, Obsidian or any AI company. OpenBot has its own license: its free
 version covers noncommercial use.
 
 ## License
