@@ -2,7 +2,7 @@
 
 *[Leia em português](README.pt-BR.md)*
 
-An agent skill for [Claude Code](https://claude.com/claude-code) that interviews you about a project, then designs, documents
+An agent skill for your own AI Model that interviews you about a project, then designs, documents
 and configures the **smallest** team of autonomous [OpenBot](https://openbot.run) agents that can deliver it.
 
 You define what you want. The skill asks, writes the decisions down, sets the bots up and checks the result.
