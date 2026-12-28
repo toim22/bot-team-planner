@@ -107,7 +107,7 @@ export async function startFake(root, { configurator = true, mood = {}, onChange
     if (req.headers.authorization !== "Bearer test-token") return send(401, { error: "bad token" });
     const [, , , id, action, item] = req.url.split("/");
     log.push({ method: req.method, url: req.url, body });
-    const visible = [...agents.values()].filter((a) => a.localScripts).map((a) => ({ id: a.id, name: a.name, status: "ready" }));
+    const visible = [...agents.values()].filter((a) => a.localScripts).map((a) => ({ id: a.id, name: a.name, status: "ready", turnStartedAt: null, queuedMessages: 0, ...mood.status }));
     if (!id) return send(200, visible);
     const agent = agents.get(id);
     if (!agent?.localScripts) return send(403, { error: "This agent does not allow local scripts." });
@@ -133,10 +133,12 @@ export async function startFake(root, { configurator = true, mood = {}, onChange
           delivery.status = mood.orderFails ? "failed" : "completed";
           delivery.error = mood.orderFails ? "Usage limit reached" : null;
           delivery.answer = mood.orderFails ? null : mood.chatty ? "All done, looks great!" : carryOut(body.text);
+          // Since 0.96.9 OpenBot checks the answer and can continue the task: the JSON is then in an earlier answer.
+          if (mood.continued && delivery.answer) Object.assign(delivery, { earlierAnswers: ["Starting.", delivery.answer], answer: "Checked: everything above is right." });
         }, mood.delay ?? 200);
       return send(202, receipt);
     }
-    // The routes behind "agent profile", "agent set-model" and "routine list | update", as OpenBot 0.96.7 documents them.
+    // The routes behind "agent profile", "agent set-model" and "routine list | update", as OpenBot 0.96.9 documents them.
     if (action === "profile") {
       Object.assign(agent, body);
       return send(200, { id, name: agent.name, title: agent.title, description: agent.description });

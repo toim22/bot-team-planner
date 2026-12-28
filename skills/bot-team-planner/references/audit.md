@@ -15,6 +15,7 @@ Take only what changes a decision. Reading everything is one more cost.
 | Bots, states, last activity | `list_agents` | `openbot-cli list --json` (only bots with Local scripts) | Ask for a screenshot of the sidebar |
 | Setup of each bot | `read_agent` | The PO, or an order to the configurator | Write "not verified" |
 | Routines and how often they wake a model | `list_routines` | `openbot-cli routine list <bot> --json` (only bots with Local scripts) | Same |
+| Why a bot waits | `list_agents` (`queuedBecause`), or the run of the workflow | Not in the command line; ask the PO to look at the chat | Same |
 | Quota left | `read_usage` | OpenBot's Usage screen | Same |
 | Cost per bot, last 7 days | Usage screen | Usage screen | Use turns and frequency instead, and say so |
 | Instructions | `AGENTS.md` of each bot: size, repeated text | Same files on disk. To change one: [One change later](openbot-setup.md#one-change-later) | Same |
@@ -72,6 +73,10 @@ because it was already there has not survived.
 | Everything on high or maximum effort | Default copied | Medium; keep high where a failure proved it |
 | Bots stop at night with a question | Authority not written | C02: what they may decide alone |
 | Paid extra usage or a pricier backup without approval | Limits not set | Approved backup list; extra usage off in the provider's account |
+| Two bots did the same task | The first only waited for its usage limit | Look at `queuedBecause` before giving work away |
+| Proof of a delivery exists only in a chat | OpenBot is used as the archive, and it deletes old tool output | [Save it when it is produced](operations.md#do-not-lose-work). Do not delete any history before that |
+| Runs show "Succeeded", but the report says "incomplete" | Before 0.96.9 OpenBot showed it like that | Open the results; have the bot use `routine_report_failure` |
+| Tokens or cost rise from one day to the next, with the same work | An update of OpenBot counts more completely | Write down the version; compare only periods after it |
 | A bot without a task for weeks | Leftover | Pause its routines, archive |
 
 ## The answer

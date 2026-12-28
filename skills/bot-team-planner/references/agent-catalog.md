@@ -111,8 +111,10 @@ sort the candidates into three levels:
 
 **Backup models.** Put the approved list in `backups` in `plan.json`, first to last, each of equal or lower cost than
 the main model. The setup switches it on as automatic. OpenBot accepts up to 8. A switch inside the list needs no
-question and is written in the state note. With an empty list, OpenBot asks in the chat instead of switching. When the list is exhausted, the bot stops and tells the PO. Backups can
-spend a quota that was being saved for something else, so check the list again when the PO adds a project.
+question and is written in the state note. With an empty list, OpenBot shows the PO a card in the chat instead of switching. If
+nobody answers it, the request waits for the reset and then goes on. That is a good choice when work can wait: do not add a backup only to have one. When the
+list is exhausted, the bot stops and tells the PO. Backups can spend a quota that was being saved for something else, so check
+the list again when the PO adds a project.
 
 ## Batches
 

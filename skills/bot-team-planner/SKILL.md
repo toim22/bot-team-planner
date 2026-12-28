@@ -14,7 +14,7 @@ compatibility: >-
   Best with a shell and Node 18+ on the computer that runs OpenBot (scripts have no dependencies).
   Works without them by writing the same files by hand. Obsidian is optional.
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   language: "en"
   po-languages: "en, pt-BR, es, de, it, fr"
 ---
@@ -48,7 +48,8 @@ of each one; use it when the PO asks "why?" or when you are tempted to do someth
 5. **Look facts up, ask for decisions.** Versions, files, models and existing agents are yours to
    check. Preferences, money, risk and scope are the PO's to decide.
 6. **Proof before "done".** A tool that answers `ok` is not proof: a model change once answered `ok`
-   and did not persist. Read the setting back and see one real turn.
+   and did not persist. Read the setting back and see one real turn. Keep the proof in the repository or the
+   vault, because [OpenBot deletes old tool output](references/operations.md#do-not-lose-work).
 7. **Tokens are the PO's money.** Scripts check, models judge. No polling, no "still working"
    messages, no model call just to learn that nothing happened. New chat for each batch.
 8. **No micro-tasks.** Tiny tasks were tried and failed: each small change triggered the full test
@@ -215,7 +216,7 @@ If a report bot (PMO) was approved, install
 | [agent-catalog.md](references/agent-catalog.md) | Designing bots, models, batches, cost limits |
 | [obsidian-vault.md](references/obsidian-vault.md) | Setting up or writing to the vault |
 | [openbot-setup.md](references/openbot-setup.md) | Applying anything in OpenBot; what only the PO can click |
-| [operations.md](references/operations.md) | Daily work, HOLD and RESUME, routines, stalled bots, ready-to-use texts |
+| [operations.md](references/operations.md) | Daily work, HOLD and RESUME, what can destroy work, updating OpenBot, routines, stalled bots, ready-to-use texts |
 | [audit.md](references/audit.md) | Reviewing a team that already runs |
 | [evidence.md](references/evidence.md) | Where a rule comes from, what is unproven, known versions |
 

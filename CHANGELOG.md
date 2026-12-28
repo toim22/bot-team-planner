@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.3.0 (2026-12-27)
+
+Brings in what OpenBot 0.96.8 and 0.96.9 changed.
+
+- New rules against losing work: evidence is saved outside OpenBot, "Delete history" is not a way to save tokens, and nobody
+  compacts by hand, removes a Claude account or updates OpenBot while work runs.
+- A bot that waits for its usage limit is no longer taken for a free or stopped one, so its task is not done twice.
+- Routines: work done only in part is reported as a failure, and "Succeeded" is not acceptance.
+- Costs: a rise after an update can be more complete counting.
+- Fixed: with OpenBot 0.96.9, `openbot-setup.mjs` could miss the configurator's answer when OpenBot let it continue the task.
+- `preflight.mjs` shows since when a bot works and how many messages wait, and prefers OpenBot 0.96.9.
+
 ## 1.2.0 (2026-12-27)
 
 First public version.

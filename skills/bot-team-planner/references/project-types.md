@@ -31,7 +31,8 @@ Take the first rung that covers the need. Going up costs money every day; going 
 | **Team** | Parallel fronts, or a mistake costs more than a reviewer | A product with app, content and support | Each further bot needs a proof of its own |
 
 In OpenBot 0.96, workflows start from a schedule, a webhook, GitHub, e-mail, Discord, Telegram or Slack,
-and have agent, model, condition, approval and output steps. Bots can build them with `edit_workflow`.
+and have agent, model, condition, approval and output steps. Bots can build them with `edit_workflow`,
+and since 0.96.9 one request may start up to 10 runs, so a bot can change a workflow and test all its cases by itself.
 Event content reaches the bot marked as data; keep it that way.
 
 ## Kinds of project

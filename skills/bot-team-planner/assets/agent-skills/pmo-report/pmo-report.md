@@ -26,7 +26,8 @@ or Canon.
    open, use `routine_report_failure`. "I could not read it" and "nothing happened" are different things.
 2. **Open only** the scope note, the last report and the notes that `facts` lists as changed, waiting or blocked.
 3. **Get the spending** with `read_usage`, for the period since the last report. Work out the pace per day: will the
-   limit be reached before the period ends?
+   limit be reached before the period ends? If OpenBot was updated since the last report, it may count more completely: say
+   so instead of calling it a rise.
 4. **Do the [errands](#errands).**
 5. **Write the report**, check it against [the list](#before-you-save), and save it as the very last thing you do: the next
    run compares everything with the time of this file.
@@ -99,6 +100,8 @@ rest, say each thing once, in the first section where it fits.
 - Accepted is not the same as delivered, and delivered is not the same as started. Say which one it is.
 - A percentage needs a base: "4 of 6 objectives accepted", not "80% done".
 - What you do not know, say: "Cost not known: the provider shows it tomorrow". Never fill a gap with a guess.
+- A run that shows "Succeeded" is not a result. Look at what it delivered. One that shows "Failed" belongs in Problems, with its
+  reason in plain words.
 - Numbers from tools are usually list-price estimates. Do not add numbers that overlap, such as a routine and the chat it
   runs in.
 - Do not repeat what the last report already said, praise anyone, or list activities.

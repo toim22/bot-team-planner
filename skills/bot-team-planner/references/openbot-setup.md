@@ -2,7 +2,7 @@
 
 The PO approved a plan. Now apply it with as few clicks for them as possible, and prove it.
 
-Names of tools, commands and limits were read in OpenBot 0.96.5 and compared up to 0.96.8 (documentation and source). OpenBot changes
+Names of tools, commands and limits were read in OpenBot 0.96.5 and compared up to 0.96.9 (documentation and source). OpenBot changes
 often: if a tool answers differently, trust the tool, and tell the PO.
 
 **Contents:** [Who applies what](#who-applies-what) · [What only the PO can click](#what-only-the-po-can-click) ·
@@ -188,8 +188,8 @@ does it on the screen: the bot's settings › Routines › the routine, paste, *
 when nothing is left to save, and that starts the routine: click once.
 
 `routine list` and `agent instructions` show `[redacted]` or `[redacted-email]` in place of secrets and e-mail addresses.
-Never send such a text back: write the real value, or change it on the screen. OpenBot
-0.96.5 saved such a mask in a routine without a word.
+Never send such a text back: write the real value, or change it on the screen. Since
+0.96.7 OpenBot refuses it; 0.96.5 saved the mask in a routine without a word.
 
 ## Inside OpenBot
 
@@ -217,7 +217,7 @@ output of `order`, or the same content by hand. Say clearly that nothing was app
 | Proactivity, suggested next message | Off, if the PO agrees (server-wide: ask) | Same |
 | Routines | None, or one per project | Each one costs money every day |
 | Agent starts new chats | On, as it comes | The new chat for each batch depends on it |
-| Automatic cleanup (Server settings › Storage) | Off, as it comes | When on, it deletes old chats, memories and run history by itself |
+| Automatic cleanup (Server settings › Storage) | Off, as it comes | When on, it deletes old chats, memories and run history by itself. Off does not keep everything: see [Do not lose work](operations.md#do-not-lose-work) |
 | Local scripts | Off, except the configurator while you work from outside | Scripts could answer approvals |
 | Skills | Only those the bot uses. Planning skills off after the setup | Each one is read again and again |
 | Browser and MCP servers | Only what the task uses | Same |
@@ -254,11 +254,15 @@ it.
 | Workspace only limits writing, not reading or network | For real isolation use another account or computer |
 | A new workflow starts switched on | Build it without a trigger; add the trigger after the pilot |
 | All runs of a routine share one session that grows | Instructions must stand alone, never "as before" |
-| 0.96.6 broke PDF, spreadsheets and App Studio | Prefer 0.96.7 or later; ask before updating |
-| In 0.96.5, `routine create --pause` and `routine update --paused` were ignored, and the routine stayed on | `--paused` creates, `--pause` updates; read back |
+| 0.96.6 broke PDF, spreadsheets and App Studio | Prefer 0.96.9 or later; ask first, and update only when [no project is working](operations.md#do-not-lose-work) |
+| In 0.96.5, `routine create --pause` and `routine update --paused` were ignored, and the routine stayed on | `--paused` creates, `--pause` updates; read back. Later versions accept both |
 | A run marked failed may have done its work before the error | Look at what it produced before you run it again |
 | Before 0.96.6, a script that woke a waiting bot started two turns | Update before relying on it |
 | Before 0.96.7, a bot could switch again and again to a backup that was at its limit | Same |
+| Before 0.96.8, a bot whose workflow step waited for a usage limit looked free, and the work could start twice | Same. Now `list_agents` and the run give the reason |
+| Before 0.96.9, `run --wait` and `list --json` could say "done" while the bot still worked | Same |
+| Since 0.96.9, the last answer of a task can be one short line, because OpenBot checked it and let the bot go on | Read `earlierAnswers` too (`--json`). `openbot-setup.mjs` does |
+| Before 0.96.9, a routine or workflow step that reported "incomplete" could show "Succeeded" | Do not trust old run lists; open the result |
 | Limit of messages, runs and creations per bot per hour from scripts: 30, unless Server settings › Agent defaults › Local scripts says otherwise. Changes of profile, model and routines do not count | One order, not many small ones |
 
 ## When something fails

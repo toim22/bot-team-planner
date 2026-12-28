@@ -6,7 +6,8 @@ language and fill the brackets.
 
 **Contents:** [For the PO, on one page](#for-the-po-on-one-page) · [After the pilot](#after-the-pilot) ·
 [Work contract](#work-contract) · [Messages between bots](#messages-between-bots) · [New chats](#new-chats) ·
-[Project states](#project-states) · [Hold and resume](#hold-and-resume) · [Blocks and questions](#blocks-and-questions) ·
+[Project states](#project-states) · [Hold and resume](#hold-and-resume) ·
+[Do not lose work](#do-not-lose-work) · [Blocks and questions](#blocks-and-questions) ·
 [Changing the scope](#changing-the-scope) · [Routines](#routines) ·
 [A bot that seems stuck](#a-bot-that-seems-stuck) · [When spending rises](#when-spending-rises) ·
 [Reports](#reports) · [Ready texts](#ready-texts)
@@ -25,6 +26,9 @@ Hand this over at the end of the setup, in their language, with the real names:
 - **What you decide is written down** with the date, in any chat. You never have to say it twice.
 - **To know how things are:** the dashboard in the vault, or the report if you chose one.
 - **What always comes to you:** scope, acceptance, money, publishing or sending, deleting, access.
+- **Before you press them:** "Delete history" does not save tokens and cannot be undone. "Compact now", an update
+  of OpenBot, or taking a Claude account out of the pool can stop work that is running. Ask the bot first whether something
+  still runs.
 
 ## After the pilot
 
@@ -67,6 +71,9 @@ copy of X nor for smoother walking. Write what the PO must be able to notice.
 - Speak when something changed: delivery, decision needed, real block, material failure, or news that frees
   another bot. Never "received", "still working", "all good?" or a summary of a summary.
 - Do not resend a task to a bot that is working. If a task is replaced, cancel the old one.
+- Before you give a task to another bot, look why the first one has not finished: `list_agents` says `queuedBecause`,
+  and a workflow run says it for each step, with `limitResetsAt`. A bot that waits for its limit goes on by itself, and then
+  the work would be done twice.
 - The reply goes to whoever asked, once, with version, evidence, what was not checked, and the next step.
 - After a delivery that waits for the PO, stop. An idle team with finished work is correct behaviour.
 - Work goes in direct chats, not in a channel. Each channel task also carries the channel's summary and recent messages, to
@@ -119,6 +126,22 @@ the routines named in the order. When in doubt about the authorisation, stay on 
 **Rehearse both once** before the pilot, while the bots only wait. Check the state note and the routines afterwards. This
 RESUME brings the project back to configuration only; the work starts with the first approved batch.
 
+## Do not lose work
+
+OpenBot carries out the work. It is not the place where proof is kept. These rules hold for the PO and for every bot:
+
+| Rule | Why |
+|---|---|
+| Save evidence when it is produced, in the repository or the vault: result of the tests, screenshot, the lines of the log that show the result. No copy of whole chats. If the evidence is already gone, the check counts as not done: run it once more | Since 0.96.9 OpenBot deletes the full output of old tool calls of Gemini, Grok, OpenCode, Pi and custom agents. Only the messages stay |
+| Never use "Delete history" to make a chat shorter or cheaper. A new chat does that | Since 0.96.8 it also deletes the chat at Claude Code, OpenCode and Pi, even one that went on in the provider's own app. Codex archives it |
+| Do not compact by hand (`/compact`, "Compact now") while a command runs in the background | It stops the command: a build or a test is lost |
+| Do not take a Claude account out of the pool while a bot works with it | Since 0.96.9 its background work stops at once. The bot goes on with another account and a list of what stopped |
+| Work on the file in the project folder, not on a chat attachment. If the PO already edited one, they save it in the project folder and tell the bot the path | Since 0.96.9 **Open** gives the PO a copy. The bot still reads the original and does not see the changes |
+
+**Updating OpenBot** restarts it for every project on that computer. Do it with the PO's yes, when no bot of any project
+works, waits or has a command in the background. If the PO wants it sooner, say what would stop and let them
+decide. Afterwards read back model, effort and routines, and check the state notes. An update lifts no HOLD and turns no routine on.
+
 ## Blocks and questions
 
 | Situation | Do |
@@ -126,7 +149,8 @@ RESUME brings the project back to configuration only; the work starts with the f
 | Technical choice inside the scope | Decide. Record only if someone will need it |
 | Doubt already answered in Canon | Read it. Do not ask again |
 | Waiting for another bot | Do what does not depend on it |
-| Provider failed or reached a limit | One retry, then the approved backup list; check what the failed attempt left behind |
+| Provider failed | One retry, then the approved backup list; check what the failed attempt left behind |
+| Usage limit reached | The approved backup takes over. Without one, the request waits and runs again after the reset. Do not give it to another bot |
 | Decision reserved to the PO | Hold only that front and ask once |
 | Two failed attempts | Stop. Report what was tried and what is known |
 | Rules that contradict each other | Stop the affected action and show both |
@@ -153,7 +177,9 @@ recommendation, what waiting costs, and what continues meanwhile. A skipped form
   minutes; that is where the money went before.
 - Write the instruction for a reader with no chat: all runs share one session that grows.
 - **Silence has a condition.** Nothing changed and the source was read → `routine_no_update`. Source unreachable →
-  `routine_report_failure`. Never report "nothing new" for something that could not be read.
+  `routine_report_failure`. Never report "nothing new" for something that could not be read. The same for a job done only in
+  part: save the part that is done, and say what is missing. Since 0.96.9 the run then shows "Failed" with the reason. Before, it could show "Succeeded".
+- "Succeeded" says that the run ended well for OpenBot. It is not acceptance and does not replace the check against C03.
 - Before turning one on: run it twice by hand. The manual test does not exercise the check script, so run the script itself.
 - Skip missed runs unless the PO needs each one.
 
@@ -164,22 +190,27 @@ US$37.27 in a day, on a thread that reached US$83.41, to look at work that was m
 them this sum with their own hours before you offer what does the job instead.
 
 First, look without a model: `list_agents` inside OpenBot, or `openbot-cli list --json` outside for bots with Local
-scripts. The states say `working`, `queued`, `needs-person` or `ready`.
+scripts. The states say `working`, `queued`, `needs-person` or `ready`. Since 0.96.9 a bot stays `working` while OpenBot checks
+its last answer; before that it could look finished too early. Only `list_agents` gives the reason of a wait: the
+command line does not.
 
 | What you see | It is | Do |
 |---|---|---|
 | Project on hold, or not sure | Correct | Nothing |
 | `needs-person` | Waits for an approval or answer | Tell the PO which one |
-| `working`, `queued` | Working | Nothing |
+| `working` | Working, or its answer is being checked | Nothing |
+| `queued` | A message waits: usage limit, sign-in, change of model, or the next turn | Read `queuedBecause`. It starts by itself; only a sign-in needs the PO |
+| `ready`, with `waitingForAgents`, `openWaits` or messages waiting in a thread or channel | Waits for a teammate or an event | Nothing |
 | `ready`, delivery waiting for the PO | Correct | Nothing |
-| `ready`, usage limit reached | Waits for the reset or a backup | Nothing, or offer a backup |
-| `ready`, approved batch unfinished, nobody waited for | Really stopped | Send **one** message to the owner or coordinator: "Continue from the state note" |
+| `ready`, but a workflow step or a thread of it waits for a limit | Before 0.96.8 no reason was shown | Nothing. Read the run, and do not start the work again |
+| `ready`, approved batch unfinished, nobody waited for (seen in `list_agents`; from outside, ask the PO to look at the chat) | Really stopped | Send **one** message to the owner or coordinator: "Continue from the state note" |
 
 If this really happens again and again, and the PO asks for something automatic, keep to these limits:
 
 1. A script decides, not a model. It reads the state note and what changed last in the vault (`vault.mjs facts`), and ends
    with `{"wakeAgent": false}` unless an approved batch is open, nobody is waited for and nothing has changed for hours. It
-   sees the state of a bot only if that bot has Local scripts on, so it cannot tell slow from stopped: be generous.
+   sees the state of a bot only if that bot has Local scripts on, and never why it waits or until when. It cannot tell a
+   usage limit from a stop: be generous, and do nothing on `queued`.
 2. Hold wins. If the script cannot read the hold state, it does nothing.
 3. One routine per project, on the coordinator or owner, every 30 minutes or slower, missed runs skipped.
 4. It wakes one bot, once per stop. If the same stop comes back, it tells the PO instead of trying again.
@@ -191,7 +222,11 @@ the state note has to be right.
 
 ## When spending rises
 
-Look in this order and stop at the first real cause. Change one thing, then compare the same kind of batch.
+First ask whether only the counting changed. OpenBot counts more completely with each version (since 0.96.9 the subagents of
+OpenCode, under the model that did the work) and does not correct old records. Do not compare across an update as if nothing
+had changed; note the version next to each number.
+
+Then look in this order and stop at the first real cause. Change one thing, then compare the same kind of batch.
 
 1. **Coordination:** many turns of the coordinator per delivery, confirmations, status rounds.
 2. **Routines** that wake a model and find nothing.

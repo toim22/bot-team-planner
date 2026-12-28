@@ -737,9 +737,9 @@ async function look(opts) {
     return { ok: false, exit: 5, text: `${unknown}\n${bringConfigurator({ name: opts.configurator }, answer.ok ? null : answer.error)}` };
   }
   const turn = await openbotCli(["run", boss.id, "-", "--wait", "--timeout", `${Math.ceil(limit / 1000)}s`], { input: LOOK, timeoutMs: limit + 60_000 });
-  const facts = turn.ok ? readAnswer(turn.answer, "providers") : null;
+  const facts = turn.ok ? readAnswer(turn, "providers") : null;
   if (!facts)
-    return { ok: false, exit: turn.ok ? 1 : turn.exitCode, text: `${boss.name} gave no usable answer: ${String(turn.answer ?? turn.error ?? turn.status).slice(0, 800)}` };
+    return { ok: false, exit: turn.ok ? 1 : turn.exitCode, text: `${boss.name} gave no usable answer: ${(answersOf(turn).join("\n") || String(turn.error ?? turn.status)).slice(0, 800)}` };
   const text = [
     ...facts.providers.map((p) => {
       const left = list(p.left).map((w) => `${w.window}: ${w.percent === null || w.percent === undefined ? "not known" : `${w.percent}% left`}${w.resets ? `, resets ${w.resets}` : ""}`);
@@ -767,13 +767,20 @@ const minutes = (text) => {
   return Number(m[1]) * { s: 1000, m: 60_000, h: 3_600_000 }[m[2]];
 };
 
-function readAnswer(text, key = "bots") {
-  try {
-    const data = JSON.parse(String(text).slice(String(text).indexOf("{"), String(text).lastIndexOf("}") + 1));
-    return Array.isArray(data[key]) ? data : null;
-  } catch {
-    return null;
+/** All that a bot answered, oldest first. Since 0.96.9 OpenBot can continue a task, and the last answer is then only a short line. */
+const answersOf = (turn) => [...list(turn.earlierAnswers), turn.answer].filter(Boolean).map(String);
+
+/** The newest answer that holds the JSON. */
+function readAnswer(turn, key = "bots") {
+  for (const text of answersOf(turn).reverse()) {
+    try {
+      const data = JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1));
+      if (Array.isArray(data[key])) return data;
+    } catch {
+      // Not this one.
+    }
   }
+  return null;
 }
 
 /** A configurator without rules gets the standard ones. Rules that somebody wrote are left alone. */
@@ -898,7 +905,7 @@ async function send(ctx, opts) {
       return { ok: false, exit: answer.exitCode, text: [...log, why, "Run the same command again to collect the result; the order is not repeated."].join("\n") };
     }
     ctx.saved.$order.state = answer.status ?? "failed";
-    const back = answer.ok ? readAnswer(answer.answer) : null;
+    const back = answer.ok ? readAnswer(answer) : null;
     if (back) {
       const outdated = stale(ctx);
       for (const b of outdated) b.told = told(ctx, b);
@@ -913,7 +920,7 @@ async function send(ctx, opts) {
       return {
         ok: false,
         exit: 1,
-        text: [...log, answer.ok ? `${boss.name} did not answer with the JSON. It said: ${String(answer.answer).slice(0, 1500)}` : `The order ended as ${answer.status ?? "refused"}: ${answer.error ?? "no reason given"}`].join("\n"),
+        text: [...log, answer.ok ? `${boss.name} did not answer with the JSON. It said: ${answersOf(answer).join("\n").slice(0, 1500)}` : `The order ended as ${answer.status ?? "refused"}: ${answer.error ?? "no reason given"}`].join("\n"),
       };
   }
   return finish(ctx, log, limit);

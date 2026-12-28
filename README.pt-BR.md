@@ -44,7 +44,7 @@ Copie a pasta `skills/bot-team-planner` para `~/.claude/skills/` (no Windows, `%
 
 ## Requisitos
 
-- OpenBot, de preferência 0.96.7 ou mais novo.
+- OpenBot, de preferência 0.96.9 ou mais novo.
 - Node 18 ou mais novo, para os scripts fazerem a configuração. Eles não têm dependências. Sem o Node, a skill escreve os
   mesmos arquivos à mão.
 - O Obsidian é opcional. Para o backup do cofre, Git e GitHub CLI.

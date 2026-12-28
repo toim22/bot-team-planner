@@ -35,15 +35,16 @@ const vaults = [...new Set([...obsidian.vaults, ...extra])].map((folder) => {
   };
 });
 
-const reachable = list.ok ? (list.agents ?? []).map((a) => ({ id: a.id, name: a.name, status: a.status ?? null })) : [];
+const reachable = list.ok ? (list.agents ?? []).map((a) => ({ id: a.id, name: a.name, status: a.status ?? null, since: a.turnStartedAt ?? null, waiting: a.queuedMessages ?? null })) : [];
 const configurator = vaults.find((v) => v.configurator)?.configurator ?? reachable.find((a) => /[ck]onfigura/i.test(a.name)) ?? null;
 const [major, minor, patch] = (openbot.version ?? "").split(".").map(Number);
-const older = openbot.version && (major < 0 || (major === 0 && (minor < 96 || (minor === 96 && patch < 7))));
+const older = openbot.version && (major < 0 || (major === 0 && (minor < 96 || (minor === 96 && patch < 9))));
 
 const notes = [];
 if (!openbot.resources) notes.push("OpenBot was not found in the usual places. If it runs on another computer or is hosted, scripts here cannot reach it.");
-else if (openbot.version === "0.96.6") notes.push("OpenBot 0.96.6 broke PDF, spreadsheets and App Studio. Offer the update to 0.96.7 or later.");
-else if (older) notes.push("OpenBot 0.96.7 or later is preferred. Offer the update, do not do it unasked.");
+else if (openbot.version === "0.96.6") notes.push("OpenBot 0.96.6 broke PDF, spreadsheets and App Studio. Offer the update to 0.96.9 or later, when no bot of any project is working.");
+else if (older) notes.push("OpenBot 0.96.9 or later is preferred: before it, a bot could look finished or free while it still worked. Offer the update, for a moment when no bot of any project is working; do not do it unasked.");
+if (reachable.some((a) => a.status && a.status !== "ready")) notes.push("A bot is busy or waits. Do not update or restart OpenBot now.");
 if (openbot.resources && !reachable.length)
   notes.push("Scripts reach no bot: OpenBot is closed, or no bot has Local scripts on. Run openbot-setup.mjs look: it prints the text and the one switch that the PO needs for the configurator.");
 if (!obsidian.installed) notes.push("Obsidian was not found. The vault works as plain files until the PO installs it.");
@@ -77,7 +78,7 @@ else {
       `Computer: ${c.system}, Node ${c.node}, ${c.date}, ${c.timezone}, ${c.locale}`,
       `OpenBot: ${data.openbot.installed ? `installed ${openbot.version ?? "(version unknown)"}` : "not found"}, ${folders} bot folders`,
       `  Command line: ${openbot.cli ?? "not found"}`,
-      `  Reachable by scripts: ${reachable.length ? reachable.map((a) => `${a.name} (${a.id}${a.status ? `, ${a.status}` : ""})`).join("; ") : "none"}`,
+      `  Reachable by scripts: ${reachable.length ? reachable.map((a) => `${a.name} (${a.id}${a.status ? `, ${a.status}` : ""}${a.since ? ` since ${a.since}` : ""}${a.waiting ? `, ${a.waiting} waiting` : ""})`).join("; ") : "none"}`,
       `  Configurator: ${configurator ? `${configurator.name} (${configurator.id})` : "none known"}`,
       `Obsidian: ${obsidian.installed ? `installed ${obsidian.version ?? ""}`.trim() : "not found"}`,
       ...(vaults.length

@@ -436,6 +436,19 @@ describe("openbot-setup", { concurrency: 6 }, () => {
     await fake.stop();
   });
 
+  test("OpenBot continued the task: the read-back is taken from an earlier answer", async () => {
+    const plan = await makePlan();
+    const fake = await startFake(plan.root, { mood: { continued: true } });
+    const r = await setup("send", plan, fake.env, "--yes");
+    assert.equal(r.code, 0, r.out + r.err);
+    assert.equal(plan.read("plan.readback.json").bots[0].name, "LJ Builder");
+    const look = await node("openbot-setup.mjs", ["look"], fake.env);
+    assert.match(look.out, /claude-opus-5-6/, look.out + look.err);
+    fake.mood.chatty = true;
+    assert.match((await setup("send", plan, fake.env, "--yes", "--again")).out, /It said: Starting\.[\s\S]*All done, looks great!/);
+    await fake.stop();
+  });
+
   test("a refused creation stops with the exact message and leaves nothing half recorded", async () => {
     const fake = await startFake(temp("btp fake "), { mood: { refuseCreate: true } });
     const plan = await makePlan();
@@ -525,6 +538,10 @@ describe("openbot-setup", { concurrency: 6 }, () => {
     assert.deepEqual(data.vaults.find((x) => x.folder === plan.vault).projects, ["LJ Loja da Ana"]);
     assert.ok(fake.log.slice(before).every((l) => l.method === "GET"));
     assert.ok(!r.out.includes("test-token"));
+    fake.mood.status = { status: "queued", queuedMessages: 2 };
+    assert.match((await node("preflight.mjs", [], fake.env)).out, /Configurator \([^)]*, queued, 2 waiting\)[\s\S]*Do not update or restart OpenBot now/);
+    fake.mood.status = { status: "working", turnStartedAt: "2026-12-27T12:00:00.000Z" };
+    assert.match((await node("preflight.mjs", [], fake.env)).out, /working since 2026-12-27T12:00:00.000Z/);
     await fake.stop();
   });
 
